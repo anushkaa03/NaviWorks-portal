@@ -1,105 +1,274 @@
-# Navikenz Internal Solutions Portal
+*NaviWorks*- The name NaviWorks combines "Navi" from Navikenz with "Works", representing the organization's internal products, AI solutions, dashboards, and digital tools. It reflects the portal's purpose as a centralized platform where employees can easily discover and access all internal solutions in one place.
 
-A single-page prototype for showcasing Navikenz's internal products and solutions.
 
-⚠️ **This is a frontend-only prototype.** Authentication and access control are simulated using `localStorage` and are **not secure**. Do not use this as-is for anything beyond internal demos. See "Before Production" below.
+## Overview
 
----
+**Naviworks – Internal Solutions Portal** is a web-based application designed for internal use within **Navikenz**. It serves as a centralized platform where employees can discover, explore, and access company-built data products, AI solutions, dashboards, and business accelerators.
 
-## What's in this repo
+The portal also provides an administrative interface for managing users, reviewing access requests, and maintaining the solution catalog.
 
-| File | Purpose |
-|---|---|
-| `index.html` | The entire portal — HTML, CSS, and JavaScript in one file |
-| `staticwebapp.config.json` | Azure Static Web Apps configuration (routing, and later, auth rules) |
-| `README.md` | This file |
+> **Note:** This project is currently a frontend prototype built with HTML, CSS, and JavaScript. All data is stored in the browser using `localStorage`, making it easy to demonstrate functionality without requiring a backend.
 
 ---
 
-## Running it locally
+# Features
 
-No build step needed. Just open `index.html` in a browser, or serve it with any static server:
+## User Features
 
-```bash
-# Option 1: just double-click index.html
+* Secure login interface (prototype authentication)
+* Access request workflow for new users
+* Browse all available internal solutions
+* Featured solutions section
+* Search solutions by keyword
+* Filter solutions by status
+* Sort solutions by:
 
-# Option 2: quick local server (optional)
-python3 -m http.server 8080
-# then visit http://localhost:8080
+  * Featured
+  * Name (A–Z)
+  * Name (Z–A)
+  * Newest
+* Detailed solution information modal
+* Contact solution owner via email
+* Open solution directly from the portal
+
+---
+
+## Admin Features
+
+Administrators have access to an additional dashboard that allows them to manage the portal.
+
+### Access Request Management
+
+* View pending access requests
+* Approve requests
+* Reject requests
+
+### User Management
+
+* Add authorized users
+* Grant or remove admin privileges
+* Revoke user access
+* Reapprove revoked users
+* Remove users
+
+### Solution Management
+
+* Add new solutions
+* Edit existing solutions
+* Delete solutions
+* Mark solutions as Featured
+* Configure:
+
+  * Status
+  * Description
+  * Technologies
+  * Contact details
+  * Solution URL
+
+---
+
+# Technology Stack
+
+* HTML5
+* CSS3
+* Vanilla JavaScript (ES6)
+* Browser LocalStorage
+
+No external frameworks or libraries are required.
+
+---
+
+# Project Structure
+
+```
+project/
+│
+├── index.html
+│
+├── CSS
+│   └── Embedded inside index.html
+│
+├── JavaScript
+│   └── Embedded inside index.html
+│
+└── LocalStorage
+    ├── Users
+    ├── Access Requests
+    ├── Solutions
+    └── Current Session
 ```
 
 ---
 
-## Testing the demo flows
+# Authentication
 
-Click **"Sign in with Microsoft"** on the login screen, then use the demo persona buttons:
+The current implementation provides a prototype authentication mechanism.
 
-- **Login as Admin — Swati / Ritesh** → full access, including the Admin Dashboard
-- **Login as Regular Employee** → browses solutions, no admin access
-- **Login as Unauthorized User** → redirected to the Access Denied screen, can submit an access request
+* User login is based on approved email addresses.
+* Password validation is not implemented.
+* User roles are determined automatically.
+* Admin access is controlled through predefined admin accounts.
 
-All data (users, requests, solutions) is stored in your browser's `localStorage`, so it persists across refreshes but is local to your browser only — it will not sync between devices or team members. This is expected for a prototype; see below for the production plan.
+### Production Recommendation
 
----
+Replace the prototype authentication with:
 
-## Deploying to Azure Static Web Apps (free)
-
-1. Push this repo to GitHub (see "Pushing this repo to GitHub" below).
-2. In the Azure Portal, go to **Static Web Apps → Create**.
-3. Choose the **Free** plan for now (or **Standard**, once you're ready to add real Entra ID auth — see below).
-4. Connect it to this GitHub repository and branch (usually `main`).
-5. Leave the build presets as "Custom" with:
-   - App location: `/`
-   - Output location: *(leave blank)*
-6. Azure will create a GitHub Actions workflow automatically and deploy the site — you'll get a live `*.azurestaticapps.net` URL within a couple of minutes.
-7. Every future push to `main` auto-redeploys.
+* Microsoft Entra ID (Azure AD)
+* MSAL.js
+* Backend token validation
+* Secure role-based authorization
 
 ---
 
-## Pushing this repo to GitHub
+# Data Storage
 
-If you haven't already created the GitHub repo:
+The application stores data in the browser using LocalStorage.
 
-1. Go to [github.com/new](https://github.com/new) and create a new repository (e.g. `navikenz-solutions-portal`). Choose **Private** since this is internal.
-2. Then, from this folder, run:
+Stored collections include:
+
+* Users
+* Access Requests
+* Solutions
+* Logged-in User
+* Application Version
+
+No database is required for the prototype.
+
+---
+
+# Solution Information
+
+Each solution contains:
+
+* Name
+* Status
+* Short Description
+* Detailed Description
+* Problem Statement
+* Key Features
+* Business Value
+* Target Users
+* Technology Stack
+* Contact Person
+* Contact Email
+* Solution URL
+* Featured Flag
+
+---
+
+# Current Sample Solution
+
+The project includes one preconfigured solution:
+
+**HR Analytics Dashboard**
+
+Features include:
+
+* Workforce analytics
+* Attrition analysis
+* Recruitment insights
+* Learning & Development metrics
+* Workforce planning
+* Talent Management
+* Microsoft Copilot powered HR Bot
+* Power BI dashboards
+
+---
+
+# User Workflow
+
+1. Open the portal.
+2. Login using an approved account.
+3. Browse available solutions.
+4. Search or filter solutions.
+5. View solution details.
+6. Open the solution.
+7. Contact the product owner if required.
+
+If the user is not authorized:
+
+1. Submit an Access Request.
+2. Wait for administrator approval.
+3. Login after approval.
+
+---
+
+# Admin Workflow
+
+1. Login using an administrator account.
+2. Open the Admin Dashboard.
+3. Review pending requests.
+4. Approve or reject users.
+5. Manage authorized users.
+6. Add or edit solutions.
+7. Update solution information.
+8. Publish changes.
+
+---
+
+# Running the Project
+
+Since this is a static web application:
+
+1. Clone the repository.
 
 ```bash
-git init
-git add .
-git commit -m "Initial commit: Navikenz Solutions Portal prototype"
-git branch -M main
-git remote add origin https://github.com/<your-org-or-username>/navikenz-solutions-portal.git
-git push -u origin main
+git clone <repository-url>
 ```
 
-Replace `<your-org-or-username>` with your actual GitHub org or username.
+2. Navigate to the project folder.
+
+```bash
+cd project-folder
+```
+
+3. Open the HTML file in any modern browser.
+
+or use VS Code Live Server:
+
+```bash
+Right Click → Open with Live Server
+```
+
+No installation or build process is required.
 
 ---
 
-## Before Production — What Must Change
+# Future Enhancements
 
-This prototype uses several `// DEMO ONLY` shortcuts that must be replaced before real internal employees use it:
-
-1. **Authentication**: Replace the "Sign in with Microsoft" demo persona picker with real Microsoft Entra ID login. On Azure Static Web Apps **Standard** plan, this is built in — configure it in `staticwebapp.config.json` using the `aad` identity provider, and update `allowedRoles` on routes like `/admin*` to require an authenticated/admin role.
-2. **Backend/database**: Replace all `localStorage` reads/writes (users, access requests, solutions) with real API calls — e.g. Azure Functions (bundled with Static Web Apps) backed by Azure Table Storage or Cosmos DB.
-3. **Admin authorization**: The `ADMIN_EMAILS` list and `isAdmin()` check in `index.html` are client-side only and can be bypassed by anyone editing the page source. Admin checks must be enforced server-side (in your Azure Functions API) as well.
-4. **Access requests & approvals**: Move the pending-request queue and approval logic into the backend so it survives across devices/users instead of being per-browser.
-
-## Recommended Production Architecture
-
-- **Hosting**: Azure Static Web Apps (Standard plan)
-- **Auth**: Microsoft Entra ID (built-in `aad` provider)
-- **Data**: Azure Table Storage or Cosmos DB (free/low-cost tier) for users, access requests, and solutions
-- **API**: Azure Functions (bundled with Static Web Apps, in an `/api` folder) for approve/reject, add/remove user, and solution CRUD
-
----
-
-## Customizing
-
-- **Logo**: replace the placeholder `<div>` logo blocks in `index.html` (search for `LOGO PLACEHOLDER`) with your actual `<img>` tag.
-- **Products**: edit the `DEFAULT_SOLUTIONS` array in the `<script>` section (search for `EASY CUSTOMIZATION AREA`), or use the Admin Dashboard's "Manage Solutions" tab once the site is running.
-- **Admins**: edit the `ADMIN_EMAILS` array, or use "Make Admin" / "Remove Admin" in the Admin Dashboard's user table.
+* Backend integration
+* Microsoft Entra ID authentication
+* Database support (SQL Server/MySQL/PostgreSQL)
+* REST API
+* Role-based access control
+* Audit logging
+* Analytics dashboard
+* Email notifications
+* File uploads
+* Solution categories
+* Favorites
+* User activity tracking
+* Dark mode
+* Responsive mobile support
+* Azure deployment
 
 ---
 
-© 2026 Navikenz. Internal Use Only.
+# Browser Support
+
+* Google Chrome
+* Microsoft Edge
+* Mozilla Firefox
+* Safari
+
+---
+
+# License
+
+This project is intended for **internal organizational use** within **Navikenz**.
+
+---
+
+# Author
+
+Developed as part of the **Naviworks – Internal Solutions Portal** project for Navikenz.

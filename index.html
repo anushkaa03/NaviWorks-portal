@@ -3,31 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Navikenz Internal Solutions Portal</title>
+<title>NaviWorks | Internal Solutions Portal</title>
 <style>
 /* =========================================================
    NAVIKENZ INTERNAL SOLUTIONS PORTAL — PROTOTYPE STYLESHEET
    Corporate blue/white theme, rounded cards, soft shadows.
    ========================================================= */
 :root{
-  --navy:#0A2540;
-  --blue:#0B5FFF;
-  --blue-dark:#0847C4;
-  --blue-tint:#EAF1FF;
-  --blue-tint-2:#F3F8FF;
-  --bg:#F5F7FA;
+  /* ===== Navikenz brand palette (approved) =====
+     Maroon:      #BF3944
+     Dark Teal:   #025E73
+     Light Teal:  #84B9BF
+     Light Gray:  #F2F2F2
+     (Light pink from the original palette is intentionally excluded.) */
+  --navy:#025E73;         /* dark teal — headers, footer, dark text accents */
+  --blue:#BF3944;         /* maroon — primary buttons, links, accents */
+  --blue-dark:#9C2E37;    /* darker maroon — hover state */
+  --blue-tint:#E4EEF0;    /* light teal tint — chips/tag backgrounds */
+  --blue-tint-2:#F2F2F2;  /* light gray — subtle section backgrounds */
+  --bg:#F7F7F7;
   --card:#FFFFFF;
-  --border:#E2E8F0;
+  --border:#E1E6E7;
   --text:#1A2433;
-  --muted:#64748B;
-  --success-bg:#DFF5E1; --success-text:#1E7A34;
-  --warn-bg:#FFF3D6; --warn-text:#8A6100;
-  --dev-bg:#E7E9FF; --dev-text:#3B3FA0;
-  --soon-bg:#F1F1F1; --soon-text:#555;
-  --danger:#D64545;
+  --muted:#5B6B70;
+  --success-bg:#DCEAEC; --success-text:#025E73;
+  --warn-bg:#F6E1E3; --warn-text:#BF3944;
+  --dev-bg:#DCEAEC; --dev-text:#025E73;
+  --soon-bg:#F2F2F2; --soon-text:#5B6B70;
+  --danger:#BF3944;
   --radius:14px;
-  --shadow:0 4px 16px rgba(10,37,64,0.08);
-  --shadow-lg:0 12px 32px rgba(10,37,64,0.14);
+  --shadow:0 4px 16px rgba(2,94,115,0.08);
+  --shadow-lg:0 12px 32px rgba(2,94,115,0.14);
   --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,sans-serif;
 }
 *{box-sizing:border-box;}
@@ -36,13 +42,6 @@ a{color:inherit;}
 button{font-family:inherit;cursor:pointer;}
 .hidden{display:none !important;}
 img.icon-svg{width:1em;height:1em;vertical-align:-0.15em;}
-
-/* ---------- DEMO MODE BANNER ---------- */
-#demoBanner{
-  background:var(--navy); color:#FFD166; text-align:center;
-  font-size:12.5px; font-weight:700; letter-spacing:0.04em;
-  padding:6px 10px; position:sticky; top:0; z-index:200;
-}
 
 /* ---------- Buttons ---------- */
 .btn{
@@ -62,7 +61,7 @@ img.icon-svg{width:1em;height:1em;vertical-align:-0.15em;}
 /* ---------- Auth Screens (Login / Request / Denied) ---------- */
 .auth-wrap{
   min-height:calc(100vh - 30px); display:flex; align-items:center; justify-content:center;
-  background:linear-gradient(135deg, var(--navy) 0%, #123B6B 45%, var(--blue) 100%);
+  background:linear-gradient(135deg, var(--navy) 0%, #034559 45%, var(--blue) 100%);
   padding:40px 20px;
 }
 .auth-card{
@@ -87,17 +86,17 @@ img.icon-svg{width:1em;height:1em;vertical-align:-0.15em;}
 .divider{display:flex; align-items:center; gap:10px; color:var(--muted); font-size:12.5px; margin:18px 0;}
 .divider::before,.divider::after{content:''; flex:1; height:1px; background:var(--border);}
 .note-small{font-size:12px; color:var(--muted); margin-top:20px;}
-.demo-persona-box{
-  margin-top:16px; padding:16px; background:var(--blue-tint-2); border:1px dashed #C9DCFF;
+.simple-login-box{
+  margin-top:16px; padding:18px; background:var(--blue-tint-2); border:1px solid var(--border);
   border-radius:10px; text-align:left;
 }
-.demo-persona-box p{margin:0 0 10px; font-size:12.5px; color:var(--muted); font-weight:600;}
-.persona-btns{display:flex; flex-direction:column; gap:8px;}
-.persona-btns button{font-size:13px; text-align:left; padding:9px 12px;}
-.demo-email-row{display:flex; gap:8px; margin-top:12px;}
-.demo-email-row input{
-  flex:1; padding:9px 10px; border-radius:6px; border:1px solid var(--border); font-size:13px;
+.simple-login-box .field{margin-bottom:12px;}
+.simple-login-box .field label{display:block; font-size:12.5px; font-weight:700; color:var(--navy); margin-bottom:6px;}
+.simple-login-box .field input{
+  width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:14px; background:#fff;
 }
+.login-error{color:var(--danger); font-size:12.5px; font-weight:600; margin:2px 0 10px; display:none;}
+.login-error.show{display:block;}
 
 /* Access Denied icon */
 .status-icon{
@@ -152,9 +151,9 @@ nav.main-nav a:hover, nav.main-nav a.active{color:var(--blue); border-color:var(
 
 /* ---------- Hero ---------- */
 .hero{
-  background:radial-gradient(circle at 20% 20%, rgba(11,95,255,0.16), transparent 45%),
-             radial-gradient(circle at 80% 0%, rgba(10,37,64,0.14), transparent 40%),
-             linear-gradient(135deg, var(--navy), #123B6B 60%, var(--blue));
+  background:radial-gradient(circle at 20% 20%, rgba(191,57,68,0.18), transparent 45%),
+             radial-gradient(circle at 80% 0%, rgba(2,94,115,0.20), transparent 40%),
+             linear-gradient(135deg, var(--navy), #034559 60%, var(--blue));
   color:#fff; padding:70px 28px 60px; position:relative; overflow:hidden;
 }
 .hero::before{
@@ -191,10 +190,6 @@ main{max-width:1200px; margin:0 auto; padding:0 28px;}
 .section-title-row{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; flex-wrap:wrap; gap:12px;}
 .section-title-row h2{font-size:24px; margin:0 0 6px; color:var(--navy);}
 .section-title-row p{margin:0; color:var(--muted); font-size:14px;}
-.sample-tag{
-  display:inline-block; background:var(--warn-bg); color:var(--warn-text); font-size:11px; font-weight:700;
-  padding:4px 10px; border-radius:6px; margin-left:8px; vertical-align:middle;
-}
 
 /* ---------- Solution Cards ---------- */
 .cards-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px;}
@@ -225,13 +220,6 @@ main{max-width:1200px; margin:0 auto; padding:0 28px;}
 .card-actions{display:flex; gap:8px;}
 .card-actions .btn{flex:1;}
 .featured-star{color:#F5A623; font-size:13px;}
-
-/* ---------- About ---------- */
-.about-blocks{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; margin-top:26px;}
-.about-block{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);}
-.about-block .ic{font-size:26px; margin-bottom:10px;}
-.about-block h4{margin:0 0 8px; color:var(--navy); font-size:16px;}
-.about-block p{margin:0; font-size:13.5px; color:var(--muted);}
 
 /* ---------- Footer ---------- */
 footer.site-footer{background:var(--navy); color:#C7D4E8; margin-top:40px;}
@@ -328,9 +316,6 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
 </head>
 <body>
 
-<!-- ================= DEMO MODE BANNER ================= -->
-<div id="demoBanner">⚠ DEMO MODE — Frontend prototype only. No real authentication is active. See code comments for production integration points.</div>
-
 <!-- ================= TOAST ================= -->
 <div id="toast"></div>
 
@@ -339,39 +324,36 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
      ========================================================= -->
 <div id="screen-login" class="auth-wrap">
   <div class="auth-card">
-    <!-- LOGO PLACEHOLDER: Replace "N" below with <img src="your-logo.png"> -->
-    <div class="logo-placeholder">N</div>
-    <h1>Navikenz Internal Solutions Portal</h1>
-    <p class="sub">Welcome. Please sign in with your company account to continue.</p>
+    
+    <h1>NaviWorks</h1>
+    <p class="sub" style="margin-bottom:2px;">Internal Solutions Portal</p>
+    <p class="sub">Welcome. Please sign in with your account to continue.</p>
 
     <!--
-      REAL AUTH INTEGRATION POINT:
-      Replace the button below and its onclick handler with a real
-      Microsoft Entra ID / Azure AD sign-in redirect, e.g. using
-      MSAL.js (@azure/msal-browser) loginRedirect() or loginPopup().
-      DEMO ONLY: Replace this client-side authentication with
-      Microsoft Entra ID / Azure AD before production deployment.
+      REAL AUTH INTEGRATION POINT — READ ME:
+      Right now, "Login" only checks that the email exists in the `users` list and is
+      Approved — the password box below is NOT actually verified against anything yet
+      (there's no backend to check it against). Whether someone is an Admin or a regular
+      Employee is decided automatically from their user record — nobody chooses their own
+      role. See attemptLogin() further down in this file for the exact spot to wire up
+      real password checking / Microsoft Entra ID sign-in once you have a backend (see the
+      chat guide for how to build one).
     -->
-    <button class="ms-btn" onclick="toggleDemoLogin()">
-      <span>🔑</span> Sign in with Microsoft
-    </button>
-    <button class="btn btn-secondary btn-block" onclick="showScreen('screen-access-request')">Request Access</button>
-
-    <div id="demoLoginBox" class="demo-persona-box hidden">
-      <p>DEMO SIGN-IN — pick a persona to simulate login, or type any email</p>
-      <div class="persona-btns">
-        <button class="btn btn-outline btn-sm" onclick="demoLogin('swati@example.com')">👤 Login as Admin — Swati</button>
-        <button class="btn btn-outline btn-sm" onclick="demoLogin('ritesh@example.com')">👤 Login as Admin — Ritesh</button>
-        <button class="btn btn-outline btn-sm" onclick="demoLogin('employee@example.com')">👤 Login as Regular Employee</button>
-        <button class="btn btn-outline btn-sm" onclick="demoLogin('unknown.person@example.com')">🚫 Login as Unauthorized User</button>
+    <div class="simple-login-box">
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="you@navikenz.com">
       </div>
-      <div class="demo-email-row">
-        <input type="text" id="demoEmailInput" placeholder="or type any company email...">
-        <button class="btn btn-primary btn-sm" onclick="demoLoginFromInput()">Go</button>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••">
       </div>
+      <div id="loginError" class="login-error">Incorrect email or password, or your account hasn't been approved yet.</div>
+      <button class="btn btn-primary btn-block" onclick="attemptLogin()" style="margin-bottom:10px;">Login</button>
+      <button class="btn btn-secondary btn-block" onclick="showScreen('screen-access-request')">Request Access</button>
     </div>
 
-    <p class="note-small">This portal is intended for authorized internal users only.</p>
+    <p class="note-small">Your access level (Employee or Admin) is set automatically based on your account — there is no option to choose it.</p>
   </div>
 </div>
 
@@ -380,7 +362,6 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
      ========================================================= -->
 <div id="screen-access-request" class="auth-wrap hidden">
   <div class="auth-card wide">
-    <div class="logo-placeholder" style="margin:0 0 16px;">N</div>
     <h1>Request Access</h1>
     <p class="sub">Fill out the form below and a portal administrator will review your request.</p>
 
@@ -443,15 +424,12 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
   <header class="site-header">
     <div class="nav-inner">
       <div class="brand">
-        <!-- LOGO PLACEHOLDER: Replace "N" with <img src="your-logo.png" style="width:34px;height:34px;"> -->
-        <div class="logo-mini">N</div>
-        <div>Navikenz <small>Solutions Portal</small></div>
+        <!-- LOGO REMOVED: add your own <img src="your-logo.png"> here if/when you have a Naviworks logo file. -->
+        <div>NaviWorks <small>Internal Solutions Portal</small></div>
       </div>
       <nav class="main-nav">
         <a onclick="scrollToSection('home')" class="active">Home</a>
         <a onclick="scrollToSection('solutions')">Solutions</a>
-        <a onclick="scrollToSection('solutions')">Categories</a>
-        <a onclick="scrollToSection('about')">About</a>
         <a id="navAdminLink" class="hidden" onclick="showScreen('screen-admin')">Admin</a>
       </nav>
       <div class="nav-right">
@@ -467,11 +445,10 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
 
   <section class="hero" id="home">
     <div class="hero-inner">
-      <h1>Discover Our Solutions</h1>
+      <h1>Discover Our Data Solutions</h1>
       <p>Explore Navikenz's internal products, platforms, and AI-powered solutions designed to solve real business challenges and accelerate innovation.</p>
       <div class="hero-actions">
         <button class="btn btn-primary" onclick="scrollToSection('solutions')">Explore Solutions</button>
-        <button class="btn btn-hero-outline" onclick="requestNewSolution()">Request a New Solution</button>
       </div>
     </div>
   </section>
@@ -479,15 +456,6 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
   <div class="search-bar">
     <div class="search-card">
       <input type="text" id="searchInput" placeholder="Search solutions..." oninput="renderAllSolutions()">
-      <select id="categoryFilter" onchange="renderAllSolutions()">
-        <option value="All">All Categories</option>
-        <option>AI & Machine Learning</option>
-        <option>Data & Analytics</option>
-        <option>Automation</option>
-        <option>Enterprise Solutions</option>
-        <option>Productivity</option>
-        <option>Other</option>
-      </select>
       <select id="statusFilter" onchange="renderAllSolutions()">
         <option value="All">All Statuses</option>
         <option>Live</option>
@@ -508,8 +476,8 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
     <section class="section" id="featured-section">
       <div class="section-title-row">
         <div>
-          <h2>Featured Solutions <span class="sample-tag">Sample Data</span></h2>
-          <p>Highlighted solutions across the company</p>
+          <h2>Featured Solutions</h2>
+          <p>Highlighted solutions across the data practise</p>
         </div>
       </div>
       <div class="cards-grid" id="featuredGrid"></div>
@@ -518,40 +486,26 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
     <section class="section" id="solutions">
       <div class="section-title-row">
         <div>
-          <h2>All Solutions <span class="sample-tag">Sample Data — Replace with Actual Product Information</span></h2>
+          <h2>All Solutions</h2>
           <p>Browse the full catalog of internal solutions</p>
         </div>
       </div>
       <div class="cards-grid" id="allSolutionsGrid"></div>
     </section>
 
-    <section class="section" id="about">
-      <div class="section-title-row">
-        <div>
-          <h2>About the Solutions Portal</h2>
-          <p>This portal provides a central place for Navikenz employees to discover, explore, and learn about internal products and solutions. It enables teams to understand available capabilities, identify relevant solutions, and connect directly with solution owners.</p>
-        </div>
-      </div>
-      <div class="about-blocks">
-        <div class="about-block"><div class="ic">🔍</div><h4>Discover Solutions</h4><p>Browse and search every internal product in one place, organized by category and status.</p></div>
-        <div class="about-block"><div class="ic">🤝</div><h4>Connect with Experts</h4><p>Every solution lists a contact person, so you always know who to reach out to.</p></div>
-        <div class="about-block"><div class="ic">🚀</div><h4>Drive Innovation</h4><p>Understand what already exists internally before building something new from scratch.</p></div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="f-brand">Navikenz <span style="font-weight:400; color:#C7D4E8;">— Internal Solutions Portal</span></div>
+      <div class="f-brand">NaviWorks <span style="font-weight:400; color:#C7D4E8;">— Internal Solutions Portal</span></div>
       <div class="footer-links">
         <a onclick="scrollToSection('home')">Home</a>
         <a onclick="scrollToSection('solutions')">Solutions</a>
-        <a onclick="scrollToSection('about')">About</a>
         <a href="mailto:portal-admin@navikenz.com">Contact</a>
         <a onclick="alert('Privacy policy placeholder — add your company policy link here.')">Privacy</a>
       </div>
     </div>
-    <div class="footer-bottom">© 2026 Navikenz. Internal Use Only.</div>
+    <div class="footer-bottom">© 2026 Navikenz. NaviWorks Internal Solutions Portal — Internal Use Only.</div>
   </footer>
 </div>
 
@@ -562,8 +516,7 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
   <header class="site-header">
     <div class="nav-inner">
       <div class="brand">
-        <div class="logo-mini">N</div>
-        <div>Navikenz <small>Admin Dashboard</small></div>
+        <div>Naviworks <small>Admin Dashboard</small></div>
       </div>
       <nav class="main-nav">
         <a onclick="showScreen('screen-portal')">← Back to Portal</a>
@@ -666,137 +619,45 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
    ========================================================================================= */
 
 const COMPANY_NAME = "Navikenz";
+const PORTAL_NAME = "NaviWorks";
 
-// LOGO: Replace the "N" placeholders in the HTML above with your actual <img> logo tag,
-// both in #screen-login .logo-placeholder and header .logo-mini.
+// LOGO: The logo graphics have been removed per current design. If you want a logo back,
+// add an <img src="your-logo.png"> tag in #screen-login and in each header .brand div.
 
-// DEMO ONLY: Replace this list with real admin identification once Entra ID / a security
-// group is wired up. In production, admin status should come from your backend / Entra ID
-// group membership check — never trust a hardcoded client-side list for real security.
-const ADMIN_EMAILS = ["swati@example.com", "ritesh@example.com", "you@example.com"];
+// TEMPORARY, until real Microsoft Entra ID login is connected: this list decides who is an
+// admin. In production, admin status should come from your backend / Entra ID group
+// membership check — never trust a hardcoded client-side list for real security.
+const ADMIN_EMAILS = ["admin@navikenz.com"];
 
-// Regular demo employee (for testing the non-admin flow)
-const DEMO_REGULAR_USER = "employee@example.com";
-
-const CATEGORIES = ["AI & Machine Learning","Data & Analytics","Automation","Enterprise Solutions","Productivity","Other"];
 const STATUSES = ["Live","Available","In Development","Coming Soon"];
 
-// SAMPLE PRODUCT DATA — Replace with Actual Product Information.
-// Add/remove objects from this array to change what appears on the portal.
+// REAL PRODUCT DATA — add your actual solutions to this array.
+// This is where new solutions like the HR Analytics Dashboard below are added/edited/removed.
 const DEFAULT_SOLUTIONS = [
   {
     id: 1,
-    name: "AI Knowledge Assistant",
-    category: "AI & Machine Learning",
+    name: "HR Analytics Dashboard",
     status: "Live",
-    shortDescription: "An AI-powered assistant that helps employees quickly find and understand organizational knowledge.",
-    description: "AI Knowledge Assistant is a conversational tool trained on internal documentation, wikis, and policies, allowing employees to ask natural-language questions and get accurate, sourced answers instantly.",
-    problemSolved: "Employees waste time searching across scattered documents and asking colleagues repeat questions.",
-    features: ["Natural language Q&A over internal docs", "Source citations for every answer", "Slack/Teams integration", "Continuously updated knowledge base"],
-    businessValue: "Reduces time spent searching for information and reduces repetitive support questions to subject-matter experts.",
-    targetUsers: "All employees, especially new hires and support teams.",
-    technology: "Generative AI, LLM, Retrieval-Augmented Generation",
-    contactPerson: "Swati",
-    contactEmail: "swati@example.com",
-    demoUrl: "#",
-    documentationUrl: "#",
+    shortDescription: "A centralized Power BI hub for workforce analytics, covering attrition, recruitment, learning & development, workforce management, and talent management.",
+    description: "HR Analytics Dashboard acts as a centralized hub for workforce analytics, seamlessly integrating data from disparate HR systems into a single unified platform. Pre-built pipelines and automated refresh mechanisms minimize manual effort while ensuring data accuracy and timeliness. Its modular design and advanced visualization capabilities help HR leaders uncover critical insights faster and make proactive, data-driven decisions across recruitment, performance, attrition, training, and workforce planning. A built-in GenBI \"HR Bot\" (Microsoft Copilot) lets users ask ad-hoc questions of the data in plain English instead of only viewing canned reports.",
+    problemSolved: "HR data is scattered across multiple systems, making it slow and error-prone to track attrition, recruitment efficiency, training effectiveness, and workforce productivity. Leaders lack a single, real-time, unified view to proactively manage workforce risk.",
+    features: [
+      "Source-agnostic framework — integrates with any HR data source for scalable, adaptable reporting",
+      "Pre-built pipelines that automate ~60% of development effort for faster time-to-insights",
+      "Attrition dashboard: attrition rate/trend, exit reasons, headcount, drill-down to employee and manager level",
+      "Recruitment dashboard: cost-per-hire, time-to-fill, offer acceptance rate, recruitment source and cost",
+      "Learning & Development dashboard: training attendance, cost, hours by trainer/course, before-vs-after performance impact",
+      "Workforce Management & Talent Management dashboards: engagement vs productivity, absenteeism, 9-grid performance/skill matrix, client satisfaction",
+      "GenBI HR Bot powered by Microsoft Copilot for natural-language, ad-hoc questions on top of the canned dashboards"
+    ],
+    businessValue: "Significant reduction in development and deployment effort through automated, reusable pipelines; faster and more proactive HR decision-making; easy scalability to new data sources with minimal setup; and improved ROI from reduced manual reporting work.",
+    targetUsers: "HR leadership, HRBPs, Talent Acquisition, Learning & Development teams, and department managers.",
+    technology: "Microsoft Fabric OneLake, Power BI, Microsoft Fabric Data Factory, Microsoft Fabric Warehouse, Microsoft Fabric Data Activator, Azure Machine Learning, Microsoft Copilot",
+    contactPerson: "Navikenz HR Analytics Team",
+    contactEmail: "info@navikenz.com",
+    demoUrl: "https://app.fabric.microsoft.com/groups/55a54048-62d8-4828-afd2-4af1439a6121/reports/c5d7fb40-7e65-4394-bf6a-f2434779108d/b3107311eb4ae2527560?experience=power-bi",
     featured: true,
-    dateAdded: "2026-01-10"
-  },
-  {
-    id: 2,
-    name: "Intelligent Document Processing",
-    category: "Automation",
-    status: "Live",
-    shortDescription: "Automatically extracts and classifies data from invoices, contracts, and forms.",
-    description: "Intelligent Document Processing uses OCR and machine learning to read incoming documents, extract structured fields, and route them into downstream systems without manual data entry.",
-    problemSolved: "Manual document data-entry is slow and error-prone across finance and operations teams.",
-    features: ["OCR + ML field extraction", "Automatic document classification", "Validation and exception queue", "API for downstream system integration"],
-    businessValue: "Cuts manual processing time significantly and reduces data-entry errors.",
-    targetUsers: "Finance, Operations, and Procurement teams.",
-    technology: "OCR, Machine Learning, Azure Cognitive Services",
-    contactPerson: "Ritesh",
-    contactEmail: "ritesh@example.com",
-    demoUrl: "#",
-    documentationUrl: "#",
-    featured: true,
-    dateAdded: "2025-11-02"
-  },
-  {
-    id: 3,
-    name: "Enterprise Analytics Platform",
-    category: "Data & Analytics",
-    status: "Available",
-    shortDescription: "A unified dashboarding platform for company-wide KPIs and reporting.",
-    description: "Enterprise Analytics Platform consolidates data from multiple internal systems into a single set of dashboards, giving leadership and teams a shared view of key metrics.",
-    problemSolved: "Teams rely on disconnected spreadsheets and inconsistent metric definitions.",
-    features: ["Unified KPI dashboards", "Self-serve report builder", "Role-based data access", "Scheduled email reports"],
-    businessValue: "Gives leadership a single source of truth for company performance metrics.",
-    targetUsers: "Leadership, Department heads, Analysts.",
-    technology: "Power BI, Azure SQL, Data Pipelines",
-    contactPerson: "You (Portal Owner)",
-    contactEmail: "you@example.com",
-    demoUrl: "#",
-    documentationUrl: "#",
-    featured: true,
-    dateAdded: "2025-09-18"
-  },
-  {
-    id: 4,
-    name: "Smart Workflow Automation",
-    category: "Automation",
-    status: "In Development",
-    shortDescription: "No-code workflow builder for automating repetitive internal processes.",
-    description: "Smart Workflow Automation lets non-technical employees build simple approval and notification workflows without needing developer support.",
-    problemSolved: "Small repetitive processes (approvals, notifications, reminders) require developer time to automate.",
-    features: ["Drag-and-drop workflow builder", "Approval chains", "Email/Teams notifications", "Audit log of workflow runs"],
-    businessValue: "Frees up developer time by letting business teams self-serve simple automations.",
-    targetUsers: "Operations, HR, and Admin teams.",
-    technology: "Azure Logic Apps, Power Automate concepts",
-    contactPerson: "Swati",
-    contactEmail: "swati@example.com",
-    demoUrl: "#",
-    documentationUrl: "#",
-    featured: false,
-    dateAdded: "2026-02-01"
-  },
-  {
-    id: 5,
-    name: "Customer Insights Dashboard",
-    category: "Data & Analytics",
-    status: "Live",
-    shortDescription: "Aggregates customer usage and support data into actionable insights.",
-    description: "Customer Insights Dashboard combines product usage data, support tickets, and account health scores into one dashboard for account and customer success teams.",
-    problemSolved: "Customer-facing teams lack a unified view of account health and risk signals.",
-    features: ["Account health scoring", "Usage trend charts", "Support ticket correlation", "Exportable reports"],
-    businessValue: "Helps customer success teams proactively identify at-risk accounts.",
-    targetUsers: "Customer Success, Account Management.",
-    technology: "Data & Analytics, SQL, Power BI",
-    contactPerson: "Ritesh",
-    contactEmail: "ritesh@example.com",
-    demoUrl: "#",
-    documentationUrl: "#",
-    featured: false,
-    dateAdded: "2025-07-22"
-  },
-  {
-    id: 6,
-    name: "Meeting Notes Summarizer",
-    category: "Productivity",
-    status: "Coming Soon",
-    shortDescription: "Automatically summarizes meeting transcripts into key points and action items.",
-    description: "Meeting Notes Summarizer connects to meeting recordings/transcripts and generates concise summaries, decisions, and action items automatically.",
-    problemSolved: "Employees spend time manually writing up meeting notes and tracking action items.",
-    features: ["Automatic summarization", "Action item extraction", "Speaker attribution", "Export to Teams/Email"],
-    businessValue: "Saves employee time on note-taking and improves follow-through on action items.",
-    targetUsers: "All employees who attend regular meetings.",
-    technology: "Generative AI, Speech-to-Text",
-    contactPerson: "Swati",
-    contactEmail: "swati@example.com",
-    demoUrl: "#",
-    documentationUrl: "#",
-    featured: false,
-    dateAdded: "2026-03-05"
+    dateAdded: "2026-07-22"
   }
 ];
 
@@ -817,12 +678,24 @@ function saveState(key, value){ localStorage.setItem(key, JSON.stringify(value))
 
 const todayStr = () => new Date().toISOString().slice(0,10);
 
+// DATA_VERSION: bump this any time DEFAULT_USERS / DEFAULT_SOLUTIONS below are changed.
+// Browsers cache the old seed data in localStorage from previous visits, so without this
+// check people would keep seeing old test accounts / old sample solutions even after this
+// file is updated. When the stored version doesn't match, we wipe the old cached data so
+// the new seed data takes effect immediately.
+const DATA_VERSION = "3";
+if(localStorage.getItem("nsp_data_version") !== DATA_VERSION){
+  localStorage.removeItem("nsp_users");
+  localStorage.removeItem("nsp_solutions");
+  localStorage.removeItem("nsp_requests");
+  localStorage.removeItem("nsp_currentUser");
+  localStorage.setItem("nsp_data_version", DATA_VERSION);
+}
+
 // Initial authorized users list (seed data)
 const DEFAULT_USERS = [
-  {name:"Swati", email:"swati@example.com", department:"Product", role:"Admin", status:"Approved", dateAdded: todayStr()},
-  {name:"Ritesh", email:"ritesh@example.com", department:"Engineering", role:"Admin", status:"Approved", dateAdded: todayStr()},
-  {name:"You (Portal Owner)", email:"you@example.com", department:"Leadership", role:"Admin", status:"Approved", dateAdded: todayStr()},
-  {name:"Employee Demo", email:"employee@example.com", department:"Sales", role:"User", status:"Approved", dateAdded: todayStr()}
+  {name:"Admin Account", email:"admin@navikenz.com", department:"IT", role:"Admin", status:"Approved", dateAdded: todayStr()},
+  {name:"Test Employee", email:"employee@navikenz.com", department:"Sales", role:"User", status:"Approved", dateAdded: todayStr()}
 ];
 
 let users = loadState("nsp_users", DEFAULT_USERS);
@@ -847,10 +720,6 @@ function scrollToSection(id){
   setTimeout(()=>{ document.getElementById(id)?.scrollIntoView({behavior:"smooth"}); }, 50);
 }
 
-function requestNewSolution(){
-  showToast("This would open a 'Request a New Solution' form in a full build.");
-}
-
 /* =========================================================================================
    AUTH (DEMO ONLY)
    DEMO ONLY: Replace this client-side authentication with Microsoft Entra ID / Azure AD
@@ -860,18 +729,29 @@ function requestNewSolution(){
      - Check group membership / your ACL via a secure backend API, not client JS.
    ========================================================================================= */
 
-function toggleDemoLogin(){
-  document.getElementById("demoLoginBox").classList.toggle("hidden");
-}
+// NOTE: This is still a front-end-only prototype — there is no real backend yet, so the
+// password box below is NOT actually checked against anything (any password "works" as
+// long as the email matches an approved account). See the chat guide for how to add a
+// real backend that actually verifies passwords.
+// Whether someone is an Admin or a regular Employee is decided automatically from their
+// user record below — nobody chooses their own role, and there is no "login as admin"
+// button, by design.
+// In production, replace this entire function with a real Microsoft Entra ID sign-in
+// (MSAL.js loginRedirect()/loginPopup()) and check approval/role on a real server, never
+// in client-side JS like this.
+function attemptLogin(){
+  const errorBox = document.getElementById("loginError");
+  errorBox.classList.remove("show");
 
-function demoLoginFromInput(){
-  const email = document.getElementById("demoEmailInput").value.trim().toLowerCase();
-  if(!email){ showToast("Please enter an email to continue."); return; }
-  demoLogin(email);
-}
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password = document.getElementById("loginPassword").value;
 
-function demoLogin(email){
-  email = email.toLowerCase();
+  if(!email || !password){
+    errorBox.textContent = "Please enter both your email and password.";
+    errorBox.classList.add("show");
+    return;
+  }
+
   currentUserEmail = email;
   localStorage.setItem("nsp_currentUser", email);
 
@@ -881,6 +761,7 @@ function demoLogin(email){
     showScreen("screen-access-denied");
     return;
   }
+
   enterPortal();
 }
 
@@ -953,7 +834,6 @@ function solutionCardHTML(sol){
         <span class="badge ${statusClass(sol.status)}">${sol.status}</span>
       </div>
       <div>
-        <div class="cat-label">${sol.category}</div>
         <h3>${sol.name} ${sol.featured ? '<span class="featured-star" title="Featured">★</span>' : ''}</h3>
       </div>
       <p class="desc">${sol.shortDescription}</p>
@@ -976,15 +856,13 @@ function renderFeatured(){
 
 function renderAllSolutions(){
   const q = (document.getElementById("searchInput")?.value || "").toLowerCase();
-  const cat = document.getElementById("categoryFilter")?.value || "All";
   const stat = document.getElementById("statusFilter")?.value || "All";
   const sort = document.getElementById("sortFilter")?.value || "featured";
 
   let list = solutions.filter(s=>{
     const matchQ = !q || s.name.toLowerCase().includes(q) || s.shortDescription.toLowerCase().includes(q);
-    const matchCat = cat === "All" || s.category === cat;
     const matchStat = stat === "All" || s.status === stat;
-    return matchQ && matchCat && matchStat;
+    return matchQ && matchStat;
   });
 
   if(sort === "az") list.sort((a,b)=>a.name.localeCompare(b.name));
@@ -1010,7 +888,6 @@ function openSolutionModal(id){
     <button class="modal-close" onclick="closeSolutionModal()">✕</button>
     <div class="modal-meta">
       <span class="badge ${statusClass(sol.status)}">${sol.status}</span>
-      <span class="cat-label">${sol.category}</span>
       ${sol.featured ? '<span class="featured-star">★ Featured</span>' : ''}
     </div>
     <h2>${sol.name}</h2>
@@ -1028,8 +905,7 @@ function openSolutionModal(id){
       <button class="btn btn-primary btn-sm" onclick="contactOwner('${sol.contactEmail}','${sol.name}')">Contact Owner</button>
     </div>
     <div class="modal-actions">
-      <button class="btn btn-secondary" onclick="window.open('${sol.demoUrl}','_blank')">View Demo</button>
-      <button class="btn btn-outline" onclick="window.open('${sol.documentationUrl}','_blank')">View Documentation</button>
+      <button class="btn btn-secondary" onclick="window.open('${sol.demoUrl}','_blank')">Open Solution</button>
     </div>
   `;
   document.getElementById("solutionModal").classList.remove("hidden");
@@ -1179,7 +1055,7 @@ function toggleAddSolutionForm(){
 }
 
 function renderSolutionForm(sol){
-  const s = sol || {name:"",shortDescription:"",description:"",problemSolved:"",features:[],businessValue:"",targetUsers:"",category:CATEGORIES[0],status:STATUSES[0],technology:"",contactPerson:"",contactEmail:"",demoUrl:"",documentationUrl:"",featured:false};
+  const s = sol || {name:"",shortDescription:"",description:"",problemSolved:"",features:[],businessValue:"",targetUsers:"",status:STATUSES[0],technology:"",contactPerson:"",contactEmail:"",demoUrl:"",featured:false};
   document.getElementById("addSolutionFormWrap").innerHTML = `
     <div class="form-grid">
       <div class="field full"><label>Solution Name</label><input type="text" id="solName" value="${s.name}"></div>
@@ -1194,17 +1070,12 @@ function renderSolutionForm(sol){
       <div class="field"><label>Target Users</label><input type="text" id="solTargetUsers" value="${s.targetUsers}"></div>
       <div class="field"><label>Technology</label><input type="text" id="solTech" value="${s.technology}"></div>
       <div class="field">
-        <label>Category</label>
-        <select id="solCategory">${CATEGORIES.map(c=>`<option ${c===s.category?"selected":""}>${c}</option>`).join("")}</select>
-      </div>
-      <div class="field">
         <label>Status</label>
         <select id="solStatus">${STATUSES.map(st=>`<option ${st===s.status?"selected":""}>${st}</option>`).join("")}</select>
       </div>
       <div class="field"><label>Contact Person</label><input type="text" id="solContactPerson" value="${s.contactPerson}"></div>
       <div class="field"><label>Contact Email</label><input type="email" id="solContactEmail" value="${s.contactEmail}"></div>
-      <div class="field"><label>Demo URL</label><input type="text" id="solDemoUrl" value="${s.demoUrl}"></div>
-      <div class="field"><label>Documentation URL</label><input type="text" id="solDocUrl" value="${s.documentationUrl}"></div>
+      <div class="field"><label>Solution URL</label><input type="text" id="solDemoUrl" value="${s.demoUrl}"></div>
       <div class="field">
         <label>Featured</label>
         <select id="solFeatured"><option value="false" ${!s.featured?"selected":""}>No</option><option value="true" ${s.featured?"selected":""}>Yes</option></select>
@@ -1228,12 +1099,10 @@ function saveSolution(){
     businessValue: document.getElementById("solValue").value.trim(),
     targetUsers: document.getElementById("solTargetUsers").value.trim(),
     technology: document.getElementById("solTech").value.trim(),
-    category: document.getElementById("solCategory").value,
     status: document.getElementById("solStatus").value,
     contactPerson: document.getElementById("solContactPerson").value.trim(),
     contactEmail: document.getElementById("solContactEmail").value.trim(),
     demoUrl: document.getElementById("solDemoUrl").value.trim() || "#",
-    documentationUrl: document.getElementById("solDocUrl").value.trim() || "#",
     featured: document.getElementById("solFeatured").value === "true"
   };
 
@@ -1272,10 +1141,10 @@ function renderSolutionsAdminTable(){
   }
   document.getElementById("solutionsAdminTableWrap").innerHTML = `
     <table class="admin-table">
-      <tr><th>Name</th><th>Category</th><th>Status</th><th>Contact</th><th>Featured</th><th>Actions</th></tr>
+      <tr><th>Name</th><th>Status</th><th>Contact</th><th>Featured</th><th>Actions</th></tr>
       ${solutions.map(s=>`
         <tr>
-          <td>${s.name}</td><td>${s.category}</td>
+          <td>${s.name}</td>
           <td><span class="badge ${statusClass(s.status)}">${s.status}</span></td>
           <td>${s.contactPerson}</td>
           <td>${s.featured ? "★ Yes" : "No"}</td>
@@ -1321,7 +1190,7 @@ function init(){
   renderFeatured();
   renderAllSolutions();
 
-  // Restore session if one exists in localStorage (demo persistence)
+  // Restore session if one exists in localStorage
   if(currentUserEmail){
     const record = users.find(u=>u.email.toLowerCase()===currentUserEmail.toLowerCase());
     if(record && record.status==="Approved"){ enterPortal(); }
