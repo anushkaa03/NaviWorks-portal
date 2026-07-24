@@ -5,17 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NaviWorks | Internal Solutions Portal</title>
 <style>
-/* =========================================================
-   NAVIKENZ INTERNAL SOLUTIONS PORTAL — PROTOTYPE STYLESHEET
-   Corporate blue/white theme, rounded cards, soft shadows.
-   ========================================================= */
+/* Global stylesheet: colors, layout, and components for the NaviWorks portal */
 :root{
-  /* ===== Navikenz brand palette (approved) =====
-     Maroon:      #BF3944
-     Dark Teal:   #025E73
-     Light Teal:  #84B9BF
-     Light Gray:  #F2F2F2
-     (Light pink from the original palette is intentionally excluded.) */
+  /* Brand color palette (Navikenz maroon/teal) */
   --navy:#025E73;         /* dark teal — headers, footer, dark text accents */
   --blue:#BF3944;         /* maroon — primary buttons, links, accents */
   --blue-dark:#9C2E37;    /* darker maroon — hover state */
@@ -316,12 +308,10 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
 </head>
 <body>
 
-<!-- ================= TOAST ================= -->
+<!-- Toast notification shown after actions like save/delete -->
 <div id="toast"></div>
 
-<!-- =========================================================
-     SCREEN 1: LOGIN
-     ========================================================= -->
+<!-- Login screen -->
 <div id="screen-login" class="auth-wrap">
   <div class="auth-card">
     
@@ -329,16 +319,7 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
     <p class="sub" style="margin-bottom:2px;">Internal Solutions Portal</p>
     <p class="sub">Welcome. Please sign in with your account to continue.</p>
 
-    <!--
-      REAL AUTH INTEGRATION POINT — READ ME:
-      Right now, "Login" only checks that the email exists in the `users` list and is
-      Approved — the password box below is NOT actually verified against anything yet
-      (there's no backend to check it against). Whether someone is an Admin or a regular
-      Employee is decided automatically from their user record — nobody chooses their own
-      role. See attemptLogin() further down in this file for the exact spot to wire up
-      real password checking / Microsoft Entra ID sign-in once you have a backend (see the
-      chat guide for how to build one).
-    -->
+    <!-- Login form: see attemptLogin() for how sign-in is currently handled -->
     <div class="simple-login-box">
       <div class="field">
         <label>Email</label>
@@ -357,9 +338,7 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
   </div>
 </div>
 
-<!-- =========================================================
-     SCREEN 2: ACCESS REQUEST
-     ========================================================= -->
+<!-- Access request screen: form for users without an account -->
 <div id="screen-access-request" class="auth-wrap hidden">
   <div class="auth-card wide">
     <h1>Request Access</h1>
@@ -403,9 +382,7 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
   </div>
 </div>
 
-<!-- =========================================================
-     SCREEN 3: ACCESS DENIED
-     ========================================================= -->
+<!-- Access denied screen: shown when login fails or account isn't approved -->
 <div id="screen-access-denied" class="auth-wrap hidden">
   <div class="auth-card">
     <div class="status-icon denied">✕</div>
@@ -416,15 +393,13 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
   </div>
 </div>
 
-<!-- =========================================================
-     SCREEN 4: MAIN PORTAL
-     ========================================================= -->
+<!-- Main portal screen: browse and search solutions -->
 <div id="screen-portal" class="hidden">
 
   <header class="site-header">
     <div class="nav-inner">
       <div class="brand">
-        <!-- LOGO REMOVED: add your own <img src="your-logo.png"> here if/when you have a Naviworks logo file. -->
+        <!-- Add an <img src="your-logo.png"> here for a company logo -->
         <div>NaviWorks <small>Internal Solutions Portal</small></div>
       </div>
       <nav class="main-nav">
@@ -509,9 +484,7 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
   </footer>
 </div>
 
-<!-- =========================================================
-     SCREEN 5: ADMIN DASHBOARD
-     ========================================================= -->
+<!-- Admin dashboard: manage access requests, users, and solutions -->
 <div id="screen-admin" class="hidden">
   <header class="site-header">
     <div class="nav-inner">
@@ -591,16 +564,12 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
   </main>
 </div>
 
-<!-- =========================================================
-     SOLUTION DETAILS MODAL (shared)
-     ========================================================= -->
+<!-- Modal that shows full details for a single solution -->
 <div id="solutionModal" class="modal-backdrop hidden">
   <div class="modal-box" id="solutionModalContent"></div>
 </div>
 
-<!-- =========================================================
-     GENERIC CONFIRM DIALOG
-     ========================================================= -->
+<!-- Reusable confirm dialog for destructive actions -->
 <div id="confirmDialog" class="confirm-backdrop hidden">
   <div class="confirm-box">
     <div style="font-size:26px;">⚠️</div>
@@ -613,31 +582,22 @@ table.admin-table th{color:var(--muted); font-size:12px; text-transform:uppercas
 </div>
 
 <script>
-/* =========================================================================================
-   ===== EASY CUSTOMIZATION AREA =====
-   Edit the values below to configure the portal for your company.
-   ========================================================================================= */
-
+// Portal branding and configuration
 const COMPANY_NAME = "Navikenz";
 const PORTAL_NAME = "NaviWorks";
 
-// LOGO: The logo graphics have been removed per current design. If you want a logo back,
-// add an <img src="your-logo.png"> tag in #screen-login and in each header .brand div.
-
-// TEMPORARY, until real Microsoft Entra ID login is connected: this list decides who is an
-// admin. In production, admin status should come from your backend / Entra ID group
-// membership check — never trust a hardcoded client-side list for real security.
+// Emails in this list are treated as admins (in addition to any user with role "Admin")
 const ADMIN_EMAILS = ["admin@navikenz.com"];
 
+// Possible lifecycle statuses a solution can have
 const STATUSES = ["Live","Available","In Development","Coming Soon"];
 
-// REAL PRODUCT DATA — add your actual solutions to this array.
-// This is where new solutions like the HR Analytics Dashboard below are added/edited/removed.
+// Seed data for the solutions catalog
 const DEFAULT_SOLUTIONS = [
   {
     id: 1,
     name: "HR Analytics Dashboard",
-    status: "Live",
+    status: "Available",
     shortDescription: "A centralized Power BI hub for workforce analytics, covering attrition, recruitment, learning & development, workforce management, and talent management.",
     description: "HR Analytics Dashboard acts as a centralized hub for workforce analytics, seamlessly integrating data from disparate HR systems into a single unified platform. Pre-built pipelines and automated refresh mechanisms minimize manual effort while ensuring data accuracy and timeliness. Its modular design and advanced visualization capabilities help HR leaders uncover critical insights faster and make proactive, data-driven decisions across recruitment, performance, attrition, training, and workforce planning. A built-in GenBI \"HR Bot\" (Microsoft Copilot) lets users ask ad-hoc questions of the data in plain English instead of only viewing canned reports.",
     problemSolved: "HR data is scattered across multiple systems, making it slow and error-prone to track attrition, recruitment efficiency, training effectiveness, and workforce productivity. Leaders lack a single, real-time, unified view to proactively manage workforce risk.",
@@ -655,20 +615,65 @@ const DEFAULT_SOLUTIONS = [
     technology: "Microsoft Fabric OneLake, Power BI, Microsoft Fabric Data Factory, Microsoft Fabric Warehouse, Microsoft Fabric Data Activator, Azure Machine Learning, Microsoft Copilot",
     contactPerson: "Navikenz HR Analytics Team",
     contactEmail: "info@navikenz.com",
-    demoUrl: "https://app.fabric.microsoft.com/groups/55a54048-62d8-4828-afd2-4af1439a6121/reports/c5d7fb40-7e65-4394-bf6a-f2434779108d/b3107311eb4ae2527560?experience=power-bi",
+    demoUrl: "https://teams.microsoft.com/l/message/19:6ff79abe-ef91-4555-a058-0f6c957499a9_80a54e14-61dc-4585-ae09-f99b8972033c@unq.gbl.spaces/1784814460683?context=%7B%22contextType%22%3A%22chat%22%7D",
     featured: true,
     dateAdded: "2026-07-22"
-  }
+  },
+  {
+  id: 2,
+  name: "ADI - Agentic Data Ingestion",
+  status: "Available",
+  shortDescription: "An AI-powered, end-to-end data integration platform that ingests, transforms, validates, and centralizes enterprise data while enabling intelligent analytics and automation.",
+  description: "Agentic Data Ingestion (ADI) is an end-to-end enterprise data integration platform that connects multiple enterprise data sources, automates ingestion pipelines, performs data transformation and validation, and stores curated data in a centralized data platform. Integrated AI agents and Large Language Models (LLMs) enable intelligent analytics, reporting, automation, and business decision support through scalable, metadata-driven pipelines.",
+  problemSolved: "Organizations struggle with fragmented data spread across enterprise applications, databases, APIs, and cloud platforms. Manual integration processes are time-consuming, difficult to scale, and often result in inconsistent data quality. ADI automates the complete data ingestion lifecycle while providing AI-driven insights and intelligent automation.",
+  features: [
+    "Connects to enterprise databases, cloud applications, APIs, and file storage",
+    "Automated metadata-driven ETL/ELT pipelines",
+    "Data transformation, cleansing, and validation",
+    "Supports scalable ingestion workflows",
+    "Centralized storage using Data Lake, Lakehouse, or Data Warehouse",
+    "AI-powered analytics and reporting using LLMs",
+    "AI agents for intelligent automation and business decision support",
+    "Supports multiple enterprise integration platforms including Azure, AWS, and Microsoft Fabric"
+  ],
+  businessValue: "Reduces manual data integration effort, improves data quality and governance, accelerates analytics, enables AI-driven decision-making, and provides a scalable enterprise data foundation for future business growth.",
+  targetUsers: "Data Engineers, Data Architects, Analytics Teams, Business Analysts, AI Engineers, and Enterprise Decision Makers.",
+  technology: "Matillion, Azure Data Factory, Microsoft Fabric Data Factory, AWS Glue, Azure Data Lake Storage (ADLS), Amazon S3, Snowflake, Databricks, Microsoft Fabric, Amazon Redshift, Google BigQuery, Enterprise LLMs, AI Agents",
+  contactPerson: "Navikenz Data Engineering Team",
+  contactEmail: "info@navikenz.com",
+  demoUrl: "#",
+  featured: true,
+  dateAdded: "2026-07-23"
+},
+{
+  id: 3,
+  name: "Reusable Ingestion Framework",
+  status: "Live",
+  shortDescription: "A metadata-driven framework that enables scalable, reusable, and automated data ingestion from multiple enterprise source systems into a centralized data platform.",
+  description: "The Reusable Ingestion Framework is a generic, metadata-driven solution designed to ingest data from multiple enterprise source systems into a centralized data platform without creating separate pipelines for each source. By leveraging configurable metadata, the framework automates data ingestion, validation, logging, monitoring, and error handling, enabling faster onboarding of new data sources while reducing development and maintenance effort.",
+  problemSolved: "Building and maintaining separate ingestion pipelines for every data source is time-consuming, costly, and difficult to scale. The Reusable Ingestion Framework standardizes data ingestion by using a single configurable framework that supports multiple source systems while ensuring consistency, reliability, and maintainability.",
+  features: [
+    "Metadata-driven ingestion framework with configurable source and target settings",
+    "Supports multiple enterprise data sources including Azure SQL, Oracle, Snowflake, SharePoint, ADLS Gen2, and other connectors",
+    "Reusable ingestion pipelines with minimal code changes",
+    "Automated data validation, logging, monitoring, and error handling",
+    "Supports scalable onboarding of new data sources through configuration updates",
+    "Centralized management of connection details, load types, and target mappings",
+    "Consistent ingestion standards across all enterprise data sources",
+    "Simplified maintenance with centralized framework updates"
+  ],
+  businessValue: "Accelerates data source onboarding, reduces development and maintenance effort, improves consistency across ingestion pipelines, enhances scalability, and provides a standardized enterprise data integration framework.",
+  targetUsers: "Data Engineers, Data Architects, Platform Engineers, Analytics Teams, and Enterprise Data Integration Teams.",
+  technology: "Azure Data Factory, Microsoft Fabric Data Factory, Azure SQL, Oracle, Snowflake, SharePoint, Azure Data Lake Storage Gen2 (ADLS Gen2), Metadata Configuration Tables, ETL/ELT Frameworks",
+  contactPerson: "Navikenz Data Engineering Team",
+  contactEmail: "info@navikenz.com",
+  demoUrl: "https://teams.microsoft.com/l/message/19:6ff79abe-ef91-4555-a058-0f6c957499a9_80a54e14-61dc-4585-ae09-f99b8972033c@unq.gbl.spaces/1784820822624?context=%7B%22contextType%22%3A%22chat%22%7D",
+  featured: true,
+  dateAdded: "2026-07-24"
+}
 ];
 
-/* =========================================================================================
-   STATE / STORAGE HELPERS
-   DEMO ONLY: All state below uses localStorage to simulate a backend.
-   PRODUCTION INTEGRATION POINT: Replace all localStorage reads/writes in this file with
-   real API calls to your backend/database, and replace the auth functions with real
-   Microsoft Entra ID / Azure AD authentication (see loginRedirect notes above).
-   ========================================================================================= */
-
+/* State / storage helpers — reads and writes app data to localStorage */
 function loadState(key, fallback){
   const raw = localStorage.getItem(key);
   if(!raw){ localStorage.setItem(key, JSON.stringify(fallback)); return fallback; }
@@ -678,11 +683,8 @@ function saveState(key, value){ localStorage.setItem(key, JSON.stringify(value))
 
 const todayStr = () => new Date().toISOString().slice(0,10);
 
-// DATA_VERSION: bump this any time DEFAULT_USERS / DEFAULT_SOLUTIONS below are changed.
-// Browsers cache the old seed data in localStorage from previous visits, so without this
-// check people would keep seeing old test accounts / old sample solutions even after this
-// file is updated. When the stored version doesn't match, we wipe the old cached data so
-// the new seed data takes effect immediately.
+// Bump this whenever the seed data (users/solutions) changes, so cached
+// localStorage data from earlier visits gets cleared and replaced with the new seed data
 const DATA_VERSION = "3";
 if(localStorage.getItem("nsp_data_version") !== DATA_VERSION){
   localStorage.removeItem("nsp_users");
@@ -692,7 +694,7 @@ if(localStorage.getItem("nsp_data_version") !== DATA_VERSION){
   localStorage.setItem("nsp_data_version", DATA_VERSION);
 }
 
-// Initial authorized users list (seed data)
+// Seed data for authorized users
 const DEFAULT_USERS = [
   {name:"Admin Account", email:"admin@navikenz.com", department:"IT", role:"Admin", status:"Approved", dateAdded: todayStr()},
   {name:"Test Employee", email:"employee@navikenz.com", department:"Sales", role:"User", status:"Approved", dateAdded: todayStr()}
@@ -704,14 +706,12 @@ let solutions = loadState("nsp_solutions", DEFAULT_SOLUTIONS);
 let currentUserEmail = localStorage.getItem("nsp_currentUser") || null;
 let editingSolutionId = null;
 
-/* =========================================================================================
-   SCREEN NAVIGATION
-   ========================================================================================= */
+/* Screen navigation: shows the given screen and hides all others */
 function showScreen(id){
   ["screen-login","screen-access-request","screen-access-denied","screen-portal","screen-admin"].forEach(s=>{
     document.getElementById(s).classList.toggle("hidden", s!==id);
   });
-  if(id === "requestSuccessWrap"){ /* not used - placeholder guard */ }
+  if(id === "requestSuccessWrap"){ /* unused id, kept as a guard */ }
   window.scrollTo(0,0);
 }
 
@@ -720,25 +720,8 @@ function scrollToSection(id){
   setTimeout(()=>{ document.getElementById(id)?.scrollIntoView({behavior:"smooth"}); }, 50);
 }
 
-/* =========================================================================================
-   AUTH (DEMO ONLY)
-   DEMO ONLY: Replace this client-side authentication with Microsoft Entra ID / Azure AD
-   before production deployment. In production:
-     - Use MSAL.js to redirect to Entra ID login.
-     - Validate the returned token server-side.
-     - Check group membership / your ACL via a secure backend API, not client JS.
-   ========================================================================================= */
-
-// NOTE: This is still a front-end-only prototype — there is no real backend yet, so the
-// password box below is NOT actually checked against anything (any password "works" as
-// long as the email matches an approved account). See the chat guide for how to add a
-// real backend that actually verifies passwords.
-// Whether someone is an Admin or a regular Employee is decided automatically from their
-// user record below — nobody chooses their own role, and there is no "login as admin"
-// button, by design.
-// In production, replace this entire function with a real Microsoft Entra ID sign-in
-// (MSAL.js loginRedirect()/loginPopup()) and check approval/role on a real server, never
-// in client-side JS like this.
+/* Authentication: checks the entered email against the approved users list.
+   The password field is not actually verified — there is no backend yet. */
 function attemptLogin(){
   const errorBox = document.getElementById("loginError");
   errorBox.classList.remove("show");
@@ -797,9 +780,7 @@ function enterPortal(){
   showScreen("screen-portal");
 }
 
-/* =========================================================================================
-   ACCESS REQUEST FLOW
-   ========================================================================================= */
+/* Access request flow: saves a pending request for admin review */
 function submitAccessRequest(){
   const name = document.getElementById("reqName").value.trim();
   const email = document.getElementById("reqEmail").value.trim();
@@ -820,9 +801,7 @@ function submitAccessRequest(){
   document.getElementById("requestSuccessWrap").classList.remove("hidden");
 }
 
-/* =========================================================================================
-   SOLUTIONS: RENDERING
-   ========================================================================================= */
+/* Solutions catalog rendering: cards, search, filtering, and sorting */
 function statusClass(status){ return status.replace(/\s+/g,"-"); }
 
 function solutionCardHTML(sol){
@@ -878,9 +857,7 @@ function contactOwner(email, solName){
   window.location.href = `mailto:${email}?subject=Question about ${encodeURIComponent(solName)}`;
 }
 
-/* =========================================================================================
-   SOLUTION DETAILS MODAL
-   ========================================================================================= */
+/* Solution details modal: builds and shows the full-detail popup for one solution */
 function openSolutionModal(id){
   const sol = solutions.find(s=>s.id===id);
   if(!sol) return;
@@ -912,9 +889,7 @@ function openSolutionModal(id){
 }
 function closeSolutionModal(){ document.getElementById("solutionModal").classList.add("hidden"); }
 
-/* =========================================================================================
-   ADMIN DASHBOARD
-   ========================================================================================= */
+/* Admin dashboard: tab switching and summary stats */
 function switchAdminTab(tab){
   ["requests","users","solutions"].forEach(t=>{
     document.getElementById("adminTab-"+t).classList.toggle("hidden", t!==tab);
@@ -932,7 +907,7 @@ function renderAdminStats(){
   document.getElementById("statPending").textContent = accessRequests.filter(r=>r.status==="Pending").length;
 }
 
-/* ---- Pending Requests ---- */
+/* Pending access requests: table plus approve/reject actions */
 function renderRequestsTable(){
   const pending = accessRequests.filter(r=>r.status==="Pending");
   if(pending.length===0){
@@ -975,7 +950,7 @@ function rejectRequest(id){
   showToast(`Request from ${req.name} rejected.`);
 }
 
-/* ---- User Management ---- */
+/* User management: add, approve, revoke, promote, and remove users */
 function toggleAddUserForm(){ document.getElementById("addUserFormWrap").classList.toggle("hidden"); }
 
 function addUser(){
@@ -1045,7 +1020,7 @@ function removeUser(email){
   showToast("User removed.");
 }
 
-/* ---- Manage Solutions ---- */
+/* Manage solutions: add/edit form and save/delete logic for the catalog */
 function toggleAddSolutionForm(){
   editingSolutionId = null;
   const wrap = document.getElementById("addSolutionFormWrap");
@@ -1156,9 +1131,7 @@ function renderSolutionsAdminTable(){
     </table>`;
 }
 
-/* =========================================================================================
-   CONFIRM DIALOG (generic, used for destructive actions)
-   ========================================================================================= */
+/* Generic confirm dialog, reused before any destructive action */
 function confirmAction(message, onConfirm){
   document.getElementById("confirmMessage").textContent = message;
   document.getElementById("confirmDialog").classList.remove("hidden");
@@ -1167,9 +1140,7 @@ function confirmAction(message, onConfirm){
 }
 function closeConfirm(){ document.getElementById("confirmDialog").classList.add("hidden"); }
 
-/* =========================================================================================
-   TOAST
-   ========================================================================================= */
+/* Toast notification helper: shows a brief message, then auto-hides it */
 let toastTimer;
 function showToast(msg){
   const t = document.getElementById("toast");
@@ -1179,9 +1150,7 @@ function showToast(msg){
   toastTimer = setTimeout(()=>t.classList.remove("show"), 3200);
 }
 
-/* =========================================================================================
-   INIT
-   ========================================================================================= */
+/* App entry point: renders initial data and restores any existing session */
 function init(){
   renderAdminStats();
   renderRequestsTable();
